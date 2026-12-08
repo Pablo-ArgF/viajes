@@ -1,0 +1,18 @@
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Registros y archivos locales
+*.log
+.env
+.env.*
+!.env.example
+
+# Dependencias o artefactos si se añaden herramientas locales en el futuro
+node_modules/
+coverage/
+dist/
