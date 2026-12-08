@@ -47,6 +47,10 @@ const requiredCode = [
   'filterPriority',
   'toggleChoice',
   'mobileDays',
+  'mobileRouteNav',
+  'walkTotal',
+  'data-walk-leg',
+  'result.distance',
   'safe-area-inset',
   '100dvh',
 ];

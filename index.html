@@ -3,40 +3,44 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f5f7fb">
-    <meta name="description" content="Guías interactivas de viaje personales.">
-    <title>Viajes · Guías interactivas</title>
+    <meta name="theme-color" content="#fff8ef">
+    <meta name="description" content="Los viajes de PJ: planes, recuerdos y guías para recorrer el mundo juntos.">
+    <title>Los viajes de PJ</title>
     <style>
-      :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; color: #182437; background: #f5f7fb; }
+      :root { color-scheme: light; font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #40332c; background: #fff8ef; }
       * { box-sizing: border-box; }
-      body { min-height: 100dvh; margin: 0; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
-      main { width: min(720px, 100%); }
-      .eyebrow { margin: 0 0 12px; color: #728096; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-      h1 { margin: 0; font-size: clamp(38px, 9vw, 64px); letter-spacing: -.065em; line-height: .95; }
-      .intro { max-width: 520px; margin: 20px 0 36px; color: #637187; font-size: 17px; line-height: 1.55; }
-      .guide { display: block; padding: 22px; border: 1px solid #e4e9f1; border-radius: 24px; background: rgba(255,255,255,.9); box-shadow: 0 16px 45px rgba(35,57,87,.10); color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
-      .guide:hover, .guide:focus-visible { transform: translateY(-2px); box-shadow: 0 20px 52px rgba(35,57,87,.15); text-decoration: none; }
-      .guide:focus-visible { outline: 3px solid #4b91f4; outline-offset: 4px; }
-      .guide__meta { display: flex; justify-content: space-between; gap: 12px; color: #6e7d92; font-size: 13px; }
-      .guide h2 { margin: 16px 0 7px; font-size: 28px; letter-spacing: -.045em; }
-      .guide p { margin: 0; color: #637187; line-height: 1.5; }
-      .guide__open { display: inline-block; margin-top: 18px; color: #176dec; font-size: 14px; font-weight: 800; }
-      footer { margin-top: 28px; color: #8692a3; font-size: 12px; }
+      body { min-height: 100dvh; margin: 0; overflow-x: hidden; padding: max(32px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(30px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: radial-gradient(circle at 7% 4%, #ffd9ca 0 8%, transparent 27%), radial-gradient(circle at 94% 88%, #d9e7ce 0 7%, transparent 25%), #fff8ef; }
+      main { width: min(690px, 100%); margin: clamp(20px, 8vh, 80px) auto 0; }
+      .kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: #a56551; font-family: Georgia, serif; font-size: 15px; font-style: italic; }
+      .kicker::before { content: "✦"; font-family: inherit; font-style: normal; }
+      h1 { max-width: 590px; margin: 0; color: #432d29; font-family: Georgia, "Times New Roman", serif; font-size: clamp(49px, 11vw, 82px); font-weight: 400; letter-spacing: -.075em; line-height: .86; }
+      h1 span { color: #bd745f; font-style: italic; }
+      .intro { max-width: 500px; margin: 25px 0 38px; color: #755f55; font-size: 17px; line-height: 1.58; }
+      .guide { position: relative; display: block; overflow: hidden; padding: 25px 24px 24px; border: 1px solid #efd5c4; border-radius: 25px; background: #fffdf9; box-shadow: 0 15px 42px rgba(103, 68, 49, .12); color: inherit; text-decoration: none; transform: rotate(-.4deg); transition: transform .2s ease, box-shadow .2s ease; }
+      .guide::after { content: "✦"; position: absolute; right: 18px; bottom: -17px; color: #eec7aa; font-family: Georgia, serif; font-size: 74px; line-height: 1; transform: rotate(14deg); }
+      .guide:hover, .guide:focus-visible { transform: rotate(0) translateY(-3px); box-shadow: 0 20px 48px rgba(103, 68, 49, .17); text-decoration: none; }
+      .guide:focus-visible { outline: 3px solid #cc836b; outline-offset: 4px; }
+      .guide__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #a56551; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+      .guide h2 { position: relative; z-index: 1; margin: 18px 0 7px; color: #432d29; font-family: Georgia, serif; font-size: 34px; font-weight: 400; letter-spacing: -.05em; }
+      .guide p { position: relative; z-index: 1; max-width: 420px; margin: 0; color: #755f55; line-height: 1.52; }
+      .guide__open { position: relative; z-index: 1; display: inline-block; margin-top: 19px; color: #ae604b; font-size: 14px; font-weight: 800; }
+      footer { margin: 29px 4px 0; color: #9a7b6e; font-family: Georgia, serif; font-size: 14px; font-style: italic; }
+      @media (max-width: 420px) { main { margin-top: 28px; } .guide { padding: 22px 20px; } .guide__meta { font-size: 11px; } }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
     </style>
   </head>
   <body>
     <main>
-      <p class="eyebrow">Travel Atlas</p>
-      <h1>Guías para<br>viajar mejor.</h1>
-      <p class="intro">Itinerarios interactivos pensados para caminar, comprender cada lugar y adaptar el día sobre la marcha.</p>
+      <p class="kicker">Nuestro pequeño atlas</p>
+      <h1>Los viajes<br>de <span>PJ</span></h1>
+      <p class="intro">Planes para caminar sin prisa, comer muy bien, mirar hacia arriba y guardar historias que luego querremos recordar.</p>
       <a class="guide" href="trips/roma-2026/">
-        <div class="guide__meta"><span>Italia</span><span>10–14 dic 2026</span></div>
-        <h2>Roma</h2>
-        <p>Centro histórico, Vaticano, Roma imperial, Trastevere y Navidad.</p>
-        <span class="guide__open">Abrir atlas →</span>
+        <div class="guide__meta"><span>Italia · invierno</span><span>10—14 dic 2026</span></div>
+        <h2>Roma, juntos</h2>
+        <p>Calles antiguas, un Vaticano muy esperado, pasta romana, luces de Navidad y kilómetros por descubrir.</p>
+        <span class="guide__open">Abrir nuestro plan de Roma →</span>
       </a>
-      <footer>Guías personales de viaje · información y horarios sujetos a cambios.</footer>
+      <footer>Hecho para perdernos un poco y encontrarnos siempre.</footer>
     </main>
   </body>
 </html>

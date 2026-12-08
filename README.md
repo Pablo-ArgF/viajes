@@ -25,13 +25,7 @@ Después abre `http://localhost:8080/`. La portada enlaza a `http://localhost:80
 └── scripts/validate-roma.mjs  # Validación sin dependencias externas
 ```
 
-La migración es deliberadamente incremental: `Roma.html` permanece intacto como fuente de verdad y la ruta del viaje redirige a ella. Esto evita una regresión al separar de golpe sus datos, estilos y lógica. En una siguiente iteración se podrán extraer componentes compartidos y datos por viaje, respaldados por pruebas de comportamiento.
-
-La suma SHA-256 de la fuente conservada al iniciar esta migración es:
-
-```text
-F13E83D0AE7E0257965571680CABAFB06BA2B3D7FE1794ABED48FA6ACF78CF33
-```
+La migración sigue siendo deliberadamente incremental: `Roma.html` conserva los datos, estilos y lógica de la guía en un único archivo, mientras que la ruta del viaje ofrece una entrada estable. La versión inicial queda preservada en el historial de Git; los cambios posteriores se aplican directamente sobre esta guía funcional y se validan antes de publicar.
 
 ## Validación
 
@@ -49,14 +43,14 @@ La comprobación asegura que se conservan los cinco días, al menos 70 paradas, 
 docker compose up -d --build
 ```
 
-El sitio queda expuesto en el puerto `8080` por defecto. Para usar otro, define `VIAJES_PORT`, por ejemplo:
+El sitio queda disponible en `http://127.0.0.1:8082` por defecto. Se enlaza solo a la interfaz local, por lo que debe exponerse mediante el túnel de Cloudflare o un proxy inverso. Para usar otro puerto, define `VIAJES_PORT`, por ejemplo:
 
 ```powershell
 $env:VIAJES_PORT = 8090
 docker compose up -d --build
 ```
 
-El contenedor solo sirve archivos estáticos mediante Nginx, se reinicia automáticamente y está preparado para quedar detrás de un reverse proxy. TLS y el dominio se configuran en ese proxy, no dentro del contenedor. Para actualizar, descarga los cambios y vuelve a ejecutar `docker compose up -d --build`.
+En el host del túnel, configura el *Public Hostname* de Cloudflare para que apunte al servicio `http://localhost:8082`. El contenedor solo sirve archivos estáticos mediante Nginx, se reinicia automáticamente y está preparado para quedar detrás de un reverse proxy. TLS y el dominio se configuran en ese proxy, no dentro del contenedor. Para actualizar, descarga los cambios y vuelve a ejecutar `docker compose up -d --build`.
 
 ## Dependencias externas de Roma
 
