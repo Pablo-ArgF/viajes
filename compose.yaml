@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
 
     labels:
-      caddy: viajes.pj.home.arpa
+      caddy: viajes.local.pj.home.arpa
       caddy.reverse_proxy: "{{upstreams 80}}"
 
     networks:
@@ -13,5 +13,4 @@ services:
 
 networks:
   caddy:
-    name: ${CADDY_DOCKER_NETWORK:-caddy}
     external: true

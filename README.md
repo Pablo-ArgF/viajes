@@ -39,18 +39,25 @@ La comprobación asegura que se conservan los cinco días, al menos 70 paradas, 
 
 ## Despliegue con Docker Compose
 
+El sitio se sirve internamente mediante Nginx en el puerto `80`. No publica puertos en el host: Caddy lo descubre mediante etiquetas Docker y lo alcanza a través de la red Docker externa `caddy`.
+
 ```powershell
 docker compose up -d --build
 ```
 
-El sitio queda disponible en `http://127.0.0.1:8082` por defecto. Se enlaza solo a la interfaz local, por lo que debe exponerse mediante el túnel de Cloudflare o un proxy inverso. Para usar otro puerto, define `VIAJES_PORT`, por ejemplo:
+La URL de acceso es `https://viajes.local.pj.home.arpa`, siempre que el DNS interno resuelva ese nombre a la IP del host de Caddy. La configuración global de Caddy no requiere cambios.
 
-```powershell
-$env:VIAJES_PORT = 8090
-docker compose up -d --build
+Para comprobar el despliegue en el servidor:
+
+```bash
+docker compose config
+docker compose ps
+docker inspect viajes --format '{{json .Config.Labels}}'
+docker inspect viajes --format '{{json .NetworkSettings.Networks}}'
+docker logs caddy --tail 100
 ```
 
-En el host del túnel, configura el *Public Hostname* de Cloudflare para que apunte al servicio `http://localhost:8082`. El contenedor solo sirve archivos estáticos mediante Nginx, se reinicia automáticamente y está preparado para quedar detrás de un reverse proxy. TLS y el dominio se configuran en ese proxy, no dentro del contenedor. Para actualizar, descarga los cambios y vuelve a ejecutar `docker compose up -d --build`.
+Para actualizar, descarga los cambios y vuelve a ejecutar `docker compose up -d --build`. Para volver a la versión anterior, consulta el historial con `git log --oneline`, cambia al commit deseado con `git checkout <commit>` y ejecuta de nuevo el mismo comando de Compose.
 
 ## Dependencias externas de Roma
 
