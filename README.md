@@ -39,22 +39,21 @@ La comprobación asegura que se conservan los cinco días, al menos 70 paradas, 
 
 ## Despliegue con Docker Compose
 
-El sitio se sirve internamente mediante Nginx en el puerto `80`. No publica puertos en el host: Caddy lo descubre mediante etiquetas Docker y lo alcanza a través de la red Docker externa `caddy`.
+El sitio se sirve mediante Nginx en el puerto interno `80` y se publica directamente, solo en la IP LAN del servidor, como `10.10.20.30:8082`. No usa Caddy, etiquetas Docker ni HTTPS.
 
 ```powershell
 docker compose up -d --build
 ```
 
-La URL de acceso es `https://viajes.local.pj.home.arpa`, siempre que el DNS interno resuelva ese nombre a la IP del host de Caddy. La configuración global de Caddy no requiere cambios.
+La URL de acceso es `http://viajes.local.pj.home.arpa:8082/`. El DNS solo resuelve el nombre a la IP; el puerto `8082` debe aparecer en la URL porque el puerto HTTP estándar `80` sigue reservado para Caddy.
 
 Para comprobar el despliegue en el servidor:
 
 ```bash
 docker compose config
 docker compose ps
-docker inspect viajes --format '{{json .Config.Labels}}'
-docker inspect viajes --format '{{json .NetworkSettings.Networks}}'
-docker logs caddy --tail 100
+docker logs viajes --tail 100
+curl -I http://10.10.20.30:8082/
 ```
 
 Para actualizar, descarga los cambios y vuelve a ejecutar `docker compose up -d --build`. Para volver a la versión anterior, consulta el historial con `git log --oneline`, cambia al commit deseado con `git checkout <commit>` y ejecuta de nuevo el mismo comando de Compose.

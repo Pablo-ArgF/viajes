@@ -3,14 +3,5 @@ services:
     build: .
     container_name: viajes
     restart: unless-stopped
-
-    labels:
-      caddy: viajes.local.pj.home.arpa
-      caddy.reverse_proxy: "{{upstreams 80}}"
-
-    networks:
-      - caddy
-
-networks:
-  caddy:
-    external: true
+    ports:
+      - "10.10.20.30:8082:80"
